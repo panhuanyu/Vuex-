@@ -1,0 +1,178 @@
+/* ============================================
+   navbar.css — 全局导航栏样式
+   ============================================ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  box-shadow: var(--shadow-navbar);
+  z-index: 100;
+}
+
+.navbar__inner {
+  max-width: 600px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-page);
+}
+
+.navbar__brand {
+  font-size: var(--font-size-heading);
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.navbar__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.navbar__link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: var(--radius-btn);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  transition: background-color var(--duration-micro) ease, color var(--duration-micro) ease;
+  white-space: nowrap;
+}
+
+.navbar__link:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+}
+
+.navbar__link--active {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+}
+
+.navbar__link-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* 汉堡菜单按钮 */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  border-radius: var(--radius-btn);
+  transition: background-color var(--duration-micro) ease;
+}
+
+.navbar__hamburger:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.navbar__hamburger-line {
+  width: 20px;
+  height: 2px;
+  background-color: #FFFFFF;
+  border-radius: 1px;
+  transition: transform var(--duration-normal) ease, opacity var(--duration-normal) ease;
+}
+
+.navbar__hamburger-line + .navbar__hamburger-line {
+  margin-top: 5px;
+}
+
+.navbar__hamburger--active .navbar__hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar__hamburger--active .navbar__hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar__hamburger--active .navbar__hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* 移动端侧边栏 */
+.navbar__sidebar {
+  display: none;
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  background-color: var(--color-card-bg);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-md);
+  z-index: 99;
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: transform var(--duration-normal) ease, opacity var(--duration-normal) ease;
+}
+
+.navbar__sidebar--active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.navbar__sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-btn);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  transition: background-color var(--duration-micro) ease, color var(--duration-micro) ease;
+}
+
+.navbar__sidebar-link:hover {
+  background-color: var(--color-hover-bg);
+}
+
+.navbar__sidebar-link--active {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.navbar__sidebar-icon {
+  font-size: 18px;
+}
+
+/* 底部 Footer */
+.footer {
+  text-align: center;
+  padding: var(--spacing-lg) var(--spacing-md);
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  border-top: 1px solid var(--color-divider);
+  margin-top: var(--spacing-xl);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .navbar__nav {
+    display: none;
+  }
+
+  .navbar__hamburger {
+    display: flex;
+  }
+
+  .navbar__sidebar {
+    display: block;
+  }
+}

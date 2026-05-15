@@ -1,0 +1,166 @@
+/* ============================================
+   categories.css — 分类管理页样式
+   ============================================ */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-md);
+}
+
+.category-card {
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-lg);
+  text-align: center;
+  position: relative;
+  transition: transform var(--duration-normal) ease, box-shadow var(--duration-normal) ease;
+  cursor: default;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.category-card__color {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  margin: 0 auto var(--spacing-sm);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.category-card__name {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-xs);
+}
+
+.category-card__count {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+}
+
+.category-card__actions {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  display: flex;
+  gap: var(--spacing-xs);
+  opacity: 0;
+  transition: opacity var(--duration-micro) ease;
+}
+
+.category-card:hover .category-card__actions {
+  opacity: 1;
+}
+
+.category-card__btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  transition: all var(--duration-micro) ease;
+  cursor: pointer;
+}
+
+.category-card__btn:hover {
+  background-color: var(--color-hover-bg);
+  color: var(--color-text);
+}
+
+.category-card__btn--delete:hover {
+  background-color: rgba(231, 76, 60, 0.1);
+  color: var(--color-danger);
+}
+
+.category-card--default .category-card__actions .category-card__btn--delete {
+  display: none;
+}
+
+/* 浮动新增按钮 */
+.category-add-btn {
+  position: fixed;
+  bottom: var(--spacing-xl);
+  right: calc(50% - 300px + var(--spacing-lg));
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(74, 144, 217, 0.4);
+  cursor: pointer;
+  transition: background-color var(--duration-micro) ease, transform var(--duration-micro) ease;
+  z-index: 10;
+}
+
+.category-add-btn:hover {
+  background-color: var(--color-primary-dark);
+  transform: scale(1.08);
+}
+
+/* 分类模态框 */
+.category-modal__color-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.category-modal__color-item {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: border-color var(--duration-micro) ease, transform var(--duration-micro) ease;
+}
+
+.category-modal__color-item:hover {
+  transform: scale(1.1);
+}
+
+.category-modal__color-item--active {
+  border-color: var(--color-text);
+}
+
+.category-modal__custom-color {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.category-modal__color-preview {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .category-add-btn {
+    right: var(--spacing-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+}

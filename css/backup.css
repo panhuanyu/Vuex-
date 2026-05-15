@@ -1,0 +1,88 @@
+/* ============================================
+   backup.css — 数据备份页样式
+   ============================================ */
+
+.backup-section {
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+.backup-section__title {
+  font-size: var(--font-size-heading);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+}
+
+.backup-section__desc {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-md);
+  line-height: 1.6;
+}
+
+/* 导出区域 */
+.backup-export {
+  text-align: center;
+}
+
+/* 导入区域 - 拖拽上传 */
+.backup-dropzone {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--spacing-xl) var(--spacing-md);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--duration-normal) ease, background-color var(--duration-normal) ease;
+}
+
+.backup-dropzone:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.backup-dropzone--dragover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.backup-dropzone__icon {
+  font-size: 32px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.backup-dropzone__text {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.backup-dropzone__hint {
+  font-size: var(--font-size-small);
+  color: var(--color-text-disabled);
+}
+
+.backup-dropzone__input {
+  display: none;
+}
+
+/* 危险操作区域 */
+.backup-danger {
+  border: 1px solid rgba(231, 76, 60, 0.2);
+  background-color: rgba(231, 76, 60, 0.03);
+}
+
+.backup-danger .backup-section__title {
+  color: var(--color-danger);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .backup-dropzone {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+}

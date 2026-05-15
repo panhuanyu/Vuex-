@@ -1,0 +1,204 @@
+/* ============================================
+   stats.css — 数据统计页样式
+   ============================================ */
+
+/* 统计总览面板 */
+.stats-overview {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-section);
+}
+
+/* 完成趋势图 */
+.stats-trend {
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-section);
+}
+
+.stats-trend__title {
+  font-size: var(--font-size-heading);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-md);
+}
+
+.stats-trend__chart {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.stats-trend__svg {
+  width: 100%;
+  min-height: 200px;
+}
+
+.stats-trend__tooltip {
+  position: absolute;
+  background-color: var(--color-text);
+  color: #FFFFFF;
+  font-size: var(--font-size-small);
+  padding: 4px 8px;
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-micro) ease;
+  white-space: nowrap;
+}
+
+.stats-trend__dot:hover + .stats-trend__tooltip {
+  opacity: 1;
+}
+
+/* 分类分布图 + 优先级分布图 */
+.stats-charts {
+  display: flex;
+  gap: var(--spacing-lg);
+}
+
+.stats-chart-section {
+  flex: 1;
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-lg);
+}
+
+.stats-chart-section__title {
+  font-size: var(--font-size-heading);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-md);
+}
+
+/* 分类分布水平条形图 */
+.category-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.category-bar__color {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.category-bar__name {
+  width: 48px;
+  font-size: var(--font-size-small);
+  color: var(--color-text);
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.category-bar__track {
+  flex: 1;
+  height: 20px;
+  background-color: var(--color-bg);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.category-bar__fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+  min-width: 2px;
+}
+
+.category-bar__info {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  width: 60px;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+/* 优先级环形图 */
+.priority-donut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.priority-donut__chart {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  position: relative;
+  margin-bottom: var(--spacing-md);
+}
+
+.priority-donut__center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  background-color: var(--color-card-bg);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.priority-donut__total {
+  font-size: var(--font-size-stat);
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1;
+}
+
+.priority-donut__label {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+}
+
+.priority-donut__legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  width: 100%;
+}
+
+.priority-donut__legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-small);
+}
+
+.priority-donut__legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.priority-donut__legend-name {
+  color: var(--color-text);
+  flex: 1;
+}
+
+.priority-donut__legend-count {
+  color: var(--color-text-secondary);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .stats-overview {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats-charts {
+    flex-direction: column;
+  }
+}
